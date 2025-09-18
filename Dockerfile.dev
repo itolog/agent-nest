@@ -1,0 +1,21 @@
+# syntax=docker/dockerfile:1
+
+ARG NODE_VERSION=24.8.0
+
+# Development stage
+FROM node:${NODE_VERSION}-alpine
+
+# Set working directory
+WORKDIR /usr/src/app
+
+# Install dependencies
+COPY package.json yarn.lock ./
+RUN yarn install --frozen-lockfile
+
+# Copy source code
+COPY . .
+
+# Expose the port and debug port
+
+# Development command with hot reload
+CMD ["yarn", "start:dev"]
